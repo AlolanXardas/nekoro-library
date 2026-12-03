@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "nekorolibrary",
+  "version": "${version}",
+  "name": "Nekoro Library",
+  "description": "The shared menus of the Nekoro mods: one frame with buttons to every Nekoro menu, the dots in the inventory and the look of the Nekoro screens.",
+  "authors": [
+    "Alolan Xardas"
+  ],
+  "license": "MIT",
+  "icon": "assets/nekorolibrary/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "dev.xardas.nekorolibrary.fabric.NekoroLibraryFabricClient"
+    ]
+  },
+  "mixins": [
+    "nekorolibrary.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
