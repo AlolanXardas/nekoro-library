@@ -12,9 +12,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The common frame of the Nekoro menus (user, 2026-12-03): a side panel on the left with the name of the open menu
- * and buttons that switch to the other Nekoro menus (NekoroMenus), a top panel with a short line on the left and the
- * small square buttons on the right (the close X rightmost), and the menu's own content in the middle, cut off where
+ * The common frame of the Nekoro menus (user, 2026-12-03): a top panel over the whole width ("Nekoro" above the side
+ * panel, a short line, the small square buttons on the right), under it a side panel on the left with buttons that
+ * switch to the Nekoro menus (NekoroMenus; the open one selected), an optional right panel, and the menu's own
+ * content in the middle, cut off where
  * it would run under the panels and scrolled with the mouse wheel. Every menu has the same frame size, so the side
  * buttons never move when switching.
  */
@@ -155,7 +156,7 @@ public abstract class NekoroMenu extends Screen {
         rightButtons = 0;
         addTopButton(FlatButton.close(0, 0, BUTTON, Component.translatable("nekoro.menu.close"), b -> onClose()));
         if (this instanceof Root) NekoroMenus.opened(menuId);
-        int y = MARGIN + TOP_H + GAP;
+        int y = MARGIN + TOP_H + GAP + 4;
         for (String id : NekoroMenus.menuIds()) {
             FlatButton b = addRenderableWidget(new FlatButton(frameLeft() + 4, y, SIDE_W - 8, NAV_H,
                     Component.translatable("nekoro.menu." + id), button -> open(id)));
@@ -217,12 +218,13 @@ public abstract class NekoroMenu extends Screen {
     /** The three panels, the menu's name and the header line cut before the top buttons (also for container windows). */
     static void drawFrame(GuiGraphics g, net.minecraft.client.gui.Font font, int width, int height, String menuId, Component headerText, int topButtonsLeft, boolean rightPanel) {
         int left = (width - frameWidth(width)) / 2, right = left + frameWidth(width), main = left + SIDE_W + GAP, bottom = height - MARGIN;
-        FlatButton.box(g, FlatButton.PANEL, left, MARGIN, SIDE_W, bottom - MARGIN);
-        FlatButton.box(g, FlatButton.PANEL, main, MARGIN, right - main, TOP_H);
+        // the top panel runs over the whole width, so its buttons stay in place with or without the right panel
+        FlatButton.box(g, FlatButton.PANEL, left, MARGIN, right - left, TOP_H);
+        FlatButton.box(g, FlatButton.PANEL, left, MARGIN + TOP_H + GAP, SIDE_W, bottom - MARGIN - TOP_H - GAP);
         int mainRight = rightPanel ? right - RIGHT_W - GAP : right;
         FlatButton.box(g, FlatButton.PANEL, main, MARGIN + TOP_H + GAP, mainRight - main, bottom - MARGIN - TOP_H - GAP);
         if (rightPanel) FlatButton.box(g, FlatButton.PANEL, right - RIGHT_W, MARGIN + TOP_H + GAP, RIGHT_W, bottom - MARGIN - TOP_H - GAP);
-        g.drawCenteredString(font, Component.translatable("nekoro.menu." + menuId), left + SIDE_W / 2, MARGIN + (TOP_H - 8) / 2, 0xFFFFFF);
+        g.drawCenteredString(font, Component.literal("Nekoro"), left + SIDE_W / 2, MARGIN + (TOP_H - 8) / 2, 0xFFFFFF);
         List<FormattedCharSequence> header = font.split(headerText, Math.max(10, topButtonsLeft - 6 - main - 8));
         if (!header.isEmpty()) g.drawString(font, header.get(0), main + 8, MARGIN + (TOP_H - 8) / 2, 0xE0E0E0);
     }

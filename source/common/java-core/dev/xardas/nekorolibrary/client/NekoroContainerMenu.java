@@ -33,6 +33,27 @@ public abstract class NekoroContainerMenu<T extends AbstractContainerMenu> exten
         super(menu, inventory, title);
         this.menuId = menuId;
         this.parent = WaitMenu.parentFor(Minecraft.getInstance().screen, menuId);
+        hideFtbSidebar(getClass());
+    }
+
+    private static final java.util.Set<Class<?>> SIDEBAR_HIDDEN = new java.util.HashSet<>();
+
+    /**
+     * FTB Library draws its sidebar buttons on every container screen, over the side panel. Its blacklist matches the
+     * exact class name, so each window class is added once, before init. Without FTB Library nothing happens.
+     */
+    private static void hideFtbSidebar(Class<?> screenClass) {
+        if (!SIDEBAR_HIDDEN.add(screenClass)) return;
+        try {
+            Class<?> api = Class.forName("dev.ftb.mods.ftblibrary.api.client.FTBLibraryClientApi");
+            Object instance = api.getMethod("get").invoke(null);
+            api.getMethod("addSidebarScreenBlacklist", String[].class).invoke(instance,
+                    (Object) new String[]{screenClass.getName()});
+        } catch (ClassNotFoundException ignored) {
+            // FTB Library is not installed
+        } catch (ReflectiveOperationException | LinkageError e) {
+            org.slf4j.LoggerFactory.getLogger("nekorolibrary").debug("Could not hide the FTB sidebar", e);
+        }
     }
 
     // ----- what a window gives
@@ -138,7 +159,7 @@ public abstract class NekoroContainerMenu<T extends AbstractContainerMenu> exten
         rightButtons = 0;
         addTopButton(FlatButton.close(0, 0, BUTTON, Component.translatable("nekoro.menu.close"), b -> onClose()));
         NekoroMenus.opened(menuId);
-        int y = MARGIN + TOP_H + GAP;
+        int y = MARGIN + TOP_H + GAP + 4;
         for (String id : NekoroMenus.menuIds()) {
             FlatButton b = addRenderableWidget(new FlatButton(frameLeft() + 4, y, SIDE_W - 8, NekoroMenu.NAV_H,
                     Component.translatable("nekoro.menu." + id), button -> open(id)));

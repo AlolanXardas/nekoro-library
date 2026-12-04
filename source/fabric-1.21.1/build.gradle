@@ -26,6 +26,8 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    // JEI's API (NeoForge jar, same names as this build); not shipped, JEI is optional, the "jei_mod_plugin" entrypoint
+    compileOnly files('../neoforge-1.21.1/libs/jei-1.21.1-neoforge-19.64.0.455.jar')
 }
 
 processResources {

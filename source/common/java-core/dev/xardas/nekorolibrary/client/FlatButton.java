@@ -100,6 +100,8 @@ public class FlatButton extends AbstractButton {
         if (!icon.isEmpty()) {
             int ix = x + (width - 16) / 2, iy = y + (height - 16) / 2;
             g.renderItem(icon, ix, iy);
+            // count, durability and what other mods draw there (QoL book labels show on its book switch)
+            g.renderItemDecorations(net.minecraft.client.Minecraft.getInstance().font, icon, ix, iy);
             g.pose().pushPose();
             g.pose().translate(0, 0, 200);
             if (iconFrame != 0) g.renderOutline(ix, iy, 16, 16, iconFrame);

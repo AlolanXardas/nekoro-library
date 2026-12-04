@@ -11,6 +11,9 @@
   "icon": "assets/nekorolibrary/icon.png",
   "environment": "*",
   "entrypoints": {
+    "jei_mod_plugin": [
+      "dev.xardas.nekorolibrary.JeiScreens"
+    ],
     "client": [
       "dev.xardas.nekorolibrary.fabric.NekoroLibraryFabricClient"
     ]

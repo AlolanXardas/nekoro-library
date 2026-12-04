@@ -22,6 +22,8 @@ repositories {
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
+    // JEI's API for hiding JEI in the container menus (JeiScreens); the jar is not shipped, JEI is optional at runtime
+    compileOnly files('libs/jei-1.21.1-neoforge-19.64.0.455.jar')
 }
 
 processResources {
