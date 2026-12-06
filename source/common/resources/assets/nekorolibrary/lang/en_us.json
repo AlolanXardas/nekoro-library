@@ -6,5 +6,7 @@
   "nekoro.menu.collection": "Collection",
   "nekoro.menu.settings": "Settings",
   "nekoro.menu.close": "Close",
-  "nekoro.menu.dot": "Nekoro menus"
+  "nekoro.menu.dot": "Nekoro menus",
+  "key.nekorolibrary.open_menu": "Open Nekoro menu",
+  "key.categories.nekorolibrary": "Nekoro Library"
 }

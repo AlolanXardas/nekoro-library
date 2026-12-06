@@ -27,14 +27,18 @@ public final class JeiScreens implements IModPlugin {
     }
 
     private static IGuiProperties wholeScreen(Screen screen) {
+        // a screen asked before its first layout still has the size 0, which JEI rejects with an error in the log
+        var window = net.minecraft.client.Minecraft.getInstance().getWindow();
+        int width = Math.max(1, screen.width > 0 ? screen.width : window.getGuiScaledWidth());
+        int height = Math.max(1, screen.height > 0 ? screen.height : window.getGuiScaledHeight());
         return new IGuiProperties() {
             @Override public Class<? extends Screen> screenClass() { return screen.getClass(); }
             @Override public int guiLeft() { return 0; }
             @Override public int guiTop() { return 0; }
-            @Override public int guiXSize() { return screen.width; }
-            @Override public int guiYSize() { return screen.height; }
-            @Override public int screenWidth() { return screen.width; }
-            @Override public int screenHeight() { return screen.height; }
+            @Override public int guiXSize() { return width; }
+            @Override public int guiYSize() { return height; }
+            @Override public int screenWidth() { return width; }
+            @Override public int screenHeight() { return height; }
         };
     }
 }

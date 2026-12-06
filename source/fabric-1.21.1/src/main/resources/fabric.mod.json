@@ -3,7 +3,7 @@
   "id": "nekorolibrary",
   "version": "${version}",
   "name": "Nekoro Library",
-  "description": "The shared menus of the Nekoro mods: one frame with buttons to every Nekoro menu, the dots in the inventory and the look of the Nekoro screens.",
+  "description": "The shared menus of the Nekoro mods: one frame with buttons to every Nekoro menu, the dots in the inventory, a key that opens the menu and the look of the Nekoro screens.",
   "authors": [
     "Alolan Xardas"
   ],

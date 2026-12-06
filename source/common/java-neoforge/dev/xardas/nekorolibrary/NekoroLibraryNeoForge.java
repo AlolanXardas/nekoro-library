@@ -8,16 +8,20 @@ import net.neoforged.neoforge.common.NeoForge;
 
 import dev.xardas.nekorolibrary.client.InventoryDots;
 
-/** NeoForge entry point: only client hooks (the inventory dots). */
+/** NeoForge entry point: only client hooks (the inventory dots, the menu key). */
 @Mod(NekoroLibrary.MOD_ID)
 public final class NekoroLibraryNeoForge {
     public NekoroLibraryNeoForge(IEventBus modBus) {
-        if (FMLEnvironment.dist.isClient()) Client.init();
+        if (FMLEnvironment.dist.isClient()) Client.init(modBus);
     }
 
     private static final class Client {
-        static void init() {
+        static void init(IEventBus modBus) {
+            modBus.addListener((net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) ->
+                    event.register(dev.xardas.nekorolibrary.client.MenuKey.OPEN));
             var bus = NeoForge.EVENT_BUS;
+            bus.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
+                    dev.xardas.nekorolibrary.client.MenuKey.tick());
             bus.addListener((ScreenEvent.Render.Post event) -> InventoryDots.render(
                     event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY()));
             bus.addListener((ScreenEvent.MouseButtonPressed.Pre event) -> {

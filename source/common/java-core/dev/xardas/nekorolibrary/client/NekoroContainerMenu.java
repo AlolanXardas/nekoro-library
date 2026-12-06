@@ -186,6 +186,16 @@ public abstract class NekoroContainerMenu<T extends AbstractContainerMenu> exten
         minecraft.player.containerMenu = minecraft.player.inventoryMenu;
     }
 
+    /** The Nekoro menu key closes the window, like the other Nekoro menus. */
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (!(getFocused() instanceof net.minecraft.client.gui.components.EditBox) && MenuKey.closes(keyCode, scanCode)) {
+            onClose();
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
     @Override
     public void onClose() {
         if (parent == null) {

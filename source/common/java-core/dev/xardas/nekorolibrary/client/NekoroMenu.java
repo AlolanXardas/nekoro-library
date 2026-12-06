@@ -193,6 +193,17 @@ public abstract class NekoroMenu extends Screen {
         minecraft.setScreen(parent);
     }
 
+    /** The Nekoro menu key closes the menu again, unless a text box is being typed into. */
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (super.keyPressed(keyCode, scanCode, modifiers)) return true;
+        if (!(getFocused() instanceof net.minecraft.client.gui.components.EditBox) && MenuKey.closes(keyCode, scanCode)) {
+            onClose();
+            return true;
+        }
+        return false;
+    }
+
     @Override
     public boolean isPauseScreen() {
         return false;
