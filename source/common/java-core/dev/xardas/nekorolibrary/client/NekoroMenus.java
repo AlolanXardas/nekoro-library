@@ -122,10 +122,10 @@ public final class NekoroMenus {
     private static String dotMode;
 
     private static Path dotsFile() {
-        return Minecraft.getInstance().gameDirectory.toPath().resolve("config/Nekoro/Menus.json");
+        return Minecraft.getInstance().gameDirectory.toPath().resolve("config/Nekoro/Library/menus.json");
     }
 
-    /** one, alerts or all; kept in config/Nekoro/Menus.json. */
+    /** one, alerts or all; kept in config/Nekoro/Library/menus.json. */
     public static String dotMode() {
         if (dotMode == null) {
             String mode = DOTS_ALERTS;
@@ -150,7 +150,7 @@ public final class NekoroMenus {
             Files.createDirectories(file.getParent());
             Files.writeString(file, "{\n  \"dots\": \"" + mode + "\"\n}\n");
         } catch (Exception e) {
-            NekoroLibrary.LOGGER.warn("Could not save config/Nekoro/Menus.json", e);
+            NekoroLibrary.LOGGER.warn("Could not save config/Nekoro/Library/menus.json", e);
         }
     }
 
